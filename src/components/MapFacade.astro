@@ -13,11 +13,11 @@ const src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed
   <button type="button" data-qa-click="map">{t(locale).loadMap}</button>
 </div>
 
-<script>
-  document.querySelectorAll<HTMLElement>(".map-facade").forEach((el) => {
+<script is:inline>{
+  document.querySelectorAll(".map-facade").forEach((el) => {
     el.querySelector("button")?.addEventListener("click", () => {
       const f = document.createElement("iframe");
-      f.src = el.dataset.src!;
+      f.src = el.dataset.src;
       f.title = "Google Maps";
       f.loading = "lazy";
       f.referrerPolicy = "no-referrer-when-downgrade";
@@ -25,4 +25,4 @@ const src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed
       el.replaceChildren(f);
     }, { once: true });
   });
-</script>
+}</script>

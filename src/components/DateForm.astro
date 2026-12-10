@@ -86,9 +86,9 @@ const wa = site.whatsapp ?? site.phone!;
   .ok { font-size: .95rem; color: var(--color-dorure-texte); }
 </style>
 
-<script>
-  const f = document.querySelector<HTMLFormElement>("#date-form");
-  const dateIn = f?.querySelector<HTMLInputElement>('input[name="date"]');
+<script is:inline>{
+  const f = document.querySelector("#date-form");
+  const dateIn = f?.querySelector('input[name="date"]');
   if (dateIn) dateIn.min = new Date().toISOString().slice(0, 10);
   f?.addEventListener("submit", (e) => {
     e.preventDefault();
@@ -100,7 +100,7 @@ const wa = site.whatsapp ?? site.phone!;
       champ?.classList.toggle("invalide", !v);
       if (!v) ok = false;
     }
-    if (!ok) { (f.querySelector(".invalide input") as HTMLInputElement | null)?.focus(); return; }
+    if (!ok) { (f.querySelector(".invalide input"))?.focus(); return; }
     const date = new Date(String(d.get("date")) + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     const lines = [
       `Bonjour La Joconde, je suis ${String(d.get("prenom")).trim()}.`,
@@ -112,7 +112,7 @@ const wa = site.whatsapp ?? site.phone!;
     if (msg) lines.push(msg);
     lines.push("Merci !");
     const url = `${f.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`;
-    f.querySelector(".ok")!.textContent = "Votre message est prêt dans WhatsApp : il ne reste qu'à l'envoyer.";
+    f.querySelector(".ok").textContent = "Votre message est prêt dans WhatsApp : il ne reste qu'à l'envoyer.";
     window.open(url, "_blank", "noopener");
   });
-</script>
+}</script>

@@ -345,7 +345,7 @@ const occasions = ["Mariages", "Fiançailles", "Outia", "Henna", "Fêtes de fami
   }
 </style>
 
-<script>
+<script is:inline>{
   const h = document.querySelector("[data-entete]");
   const onScroll = () => h?.classList.toggle("condense", scrollY > 30);
   addEventListener("scroll", onScroll, { passive: true });
@@ -355,4 +355,4 @@ const occasions = ["Mariages", "Fiançailles", "Outia", "Henna", "Fêtes de fami
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -10% 0px" });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
-</script>
+}</script>

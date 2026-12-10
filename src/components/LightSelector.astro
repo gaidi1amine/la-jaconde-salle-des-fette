@@ -87,24 +87,24 @@ const lights = [
   .legende em { display: block; margin-top: .35rem; color: var(--color-sfumato); }
 </style>
 
-<script>
-  const root = document.querySelector<HTMLElement>(".lumieres");
+<script is:inline>{
+  const root = document.querySelector(".lumieres");
   if (root) {
-    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    const select = (btn: HTMLButtonElement, focus = false) => {
-      const id = btn.dataset.light!;
+    const tabs = [...root.querySelectorAll('[role="tab"]')];
+    const select = (btn, focus = false) => {
+      const id = btn.dataset.light;
       tabs.forEach((t) => {
         const on = t === btn;
         t.setAttribute("aria-selected", String(on));
         t.tabIndex = on ? 0 : -1;
       });
-      root.querySelectorAll<HTMLElement>(".pan").forEach((p) => {
+      root.querySelectorAll(".pan").forEach((p) => {
         const on = p.id === `pan-${id}`;
         if (on) p.hidden = false;
         p.classList.toggle("actif", on);
         if (!on) setTimeout(() => { if (!p.classList.contains("actif")) p.hidden = true; }, 700);
       });
-      root.querySelectorAll<HTMLElement>(".legende").forEach((l) => (l.hidden = l.dataset.for !== id));
+      root.querySelectorAll(".legende").forEach((l) => (l.hidden = l.dataset.for !== id));
       if (focus) btn.focus();
     };
     tabs.forEach((t, i) => {
@@ -120,4 +120,4 @@ const lights = [
       });
     });
   }
-</script>
+}</script>
