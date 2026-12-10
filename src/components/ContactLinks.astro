@@ -1,0 +1,35 @@
+---
+// Call / WhatsApp / directions links. Renders only channels that exist in site.ts.
+// Unstyled on purpose: pass `class` for the wrapper and style children per site.
+import { site, intlPhone, displayPhone, waLink, type Locale } from "../lib/site";
+import { t } from "../lib/i18n";
+
+interface Props {
+  locale: Locale;
+  /** Prefilled WhatsApp text (natural, in the page language). */
+  waText?: string;
+  class?: string;
+  linkClass?: string;
+  showNumber?: boolean;
+}
+const { locale, waText, class: cls, linkClass, showNumber = false } = Astro.props;
+const s = t(locale);
+---
+
+<div class={cls}>
+  {site.phone && (
+    <a class={linkClass} href={`tel:${intlPhone(site.phone)}`} data-qa="tel">
+      {s.call}{showNumber && <span dir="ltr" class="tabular"> {displayPhone(site.phone)}</span>}
+    </a>
+  )}
+  {site.whatsapp && (
+    <a class={linkClass} href={waLink(site.whatsapp, waText)} target="_blank" rel="noopener" data-qa="whatsapp">
+      {s.whatsapp}
+    </a>
+  )}
+  {site.mapsUrl && (
+    <a class={linkClass} href={site.mapsUrl} target="_blank" rel="noopener" data-qa="maps">
+      {s.directions}
+    </a>
+  )}
+</div>

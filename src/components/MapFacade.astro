@@ -1,0 +1,28 @@
+---
+// Google Maps without the ~1 MB embed cost on page load: shows a button,
+// loads the iframe only when the visitor asks. Needs site.geo or a query.
+import { site, type Locale } from "../lib/site";
+import { t } from "../lib/i18n";
+interface Props { locale: Locale; class?: string; query?: string }
+const { locale, class: cls, query } = Astro.props;
+const q = query ?? (site.geo ? `${site.geo.lat},${site.geo.lng}` : `${site.name} ${site.city}`);
+const src = `https://www.google.com/maps?q=${encodeURIComponent(q)}&output=embed&hl=${locale}`;
+---
+
+<div class:list={["map-facade", cls]} data-src={src}>
+  <button type="button" data-qa-click="map">{t(locale).loadMap}</button>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".map-facade").forEach((el) => {
+    el.querySelector("button")?.addEventListener("click", () => {
+      const f = document.createElement("iframe");
+      f.src = el.dataset.src!;
+      f.title = "Google Maps";
+      f.loading = "lazy";
+      f.referrerPolicy = "no-referrer-when-downgrade";
+      f.style.cssText = "border:0;width:100%;height:100%";
+      el.replaceChildren(f);
+    }, { once: true });
+  });
+</script>

@@ -1,0 +1,118 @@
+---
+// Date request: no backend in the preview, the form composes a WhatsApp message.
+import { site, waLink, intlPhone, displayPhone } from "../lib/site";
+const occasions = ["Mariage", "Fiançailles", "Outia / Henna", "Fête de famille", "Autre"];
+const wa = site.whatsapp ?? site.phone!;
+---
+
+<form class="planner" id="date-form" data-wa={waLink(wa)} novalidate>
+  <fieldset class="occasions">
+    <legend>Quelle soirée ?</legend>
+    <div class="puces">
+      {occasions.map((o, i) => (
+        <label>
+          <input type="radio" name="occasion" value={o} checked={i === 0} />
+          <span>{o}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="champs">
+    <label class="champ">
+      <span>Date souhaitée</span>
+      <input type="date" name="date" required />
+      <small class="erreur" data-err="date">Choisissez une date.</small>
+    </label>
+    <label class="champ">
+      <span>Invités (environ)</span>
+      <input type="number" name="invites" inputmode="numeric" min="10" step="10" placeholder="ex. 250" />
+    </label>
+    <label class="champ">
+      <span>Votre prénom</span>
+      <input type="text" name="prenom" autocomplete="given-name" required />
+      <small class="erreur" data-err="prenom">Indiquez votre prénom.</small>
+    </label>
+    <label class="champ large">
+      <span>Un mot pour la salle <i>(facultatif)</i></span>
+      <textarea name="message" rows="3" placeholder="Une autre date possible, une question sur le décor…"></textarea>
+    </label>
+  </div>
+
+  <div class="envoi">
+    <button type="submit" class="btn btn-plein" data-qa-click="date-submit">Envoyer ma demande sur WhatsApp</button>
+    <p class="note">
+      Le message s'ouvre dans WhatsApp, prêt à envoyer à La Joconde. Vous préférez parler ?
+      <a href={`tel:${intlPhone(site.phone!)}`} class="tabular">{displayPhone(site.phone!)}</a>
+      {site.email && <> · <a href={`mailto:${site.email}`}>{site.email}</a></>}
+    </p>
+    <p class="ok" role="status" aria-live="polite"></p>
+  </div>
+</form>
+
+<style>
+  .planner { display: grid; gap: 2rem; }
+  fieldset { border: 0; padding: 0; margin: 0; }
+  legend, .champ > span { font-family: var(--font-cartel); text-transform: uppercase; letter-spacing: .14em; font-size: .8rem; color: var(--color-dorure-texte); margin-bottom: .7rem; }
+  .champ > span i { text-transform: none; letter-spacing: 0; font-family: var(--font-body); font-style: normal; color: var(--color-sfumato-clair); }
+  .puces { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .puces label { position: relative; cursor: pointer; }
+  .puces input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+  .puces span { display: inline-flex; align-items: center; min-height: 2.8rem; padding: 0 1.1rem; border: 1px solid color-mix(in srgb, var(--color-vernis) 25%, transparent); transition: background-color .25s, color .25s, border-color .25s; }
+  .puces label:hover span { border-color: var(--color-vernis); }
+  .puces input:checked + span { background: var(--color-vernis); color: var(--color-toile); border-color: var(--color-vernis); }
+  .puces input:focus-visible + span { outline: 2px solid var(--color-dorure-texte); outline-offset: 3px; }
+
+  .champs { display: grid; gap: 1.4rem; }
+  @media (min-width: 40rem) { .champs { grid-template-columns: 1fr 1fr; } .large { grid-column: 1 / -1; } }
+  .champ { display: flex; flex-direction: column; }
+  input:not([type="radio"]), textarea {
+    font: inherit; color: var(--color-vernis); background: transparent; border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--color-vernis) 40%, transparent);
+    padding: .6rem 0; min-height: 3rem; border-radius: 0; transition: border-color .25s;
+  }
+  input:focus, textarea:focus { outline: none; border-bottom-color: var(--color-dorure-texte); box-shadow: 0 1px 0 var(--color-dorure-texte); }
+  textarea { resize: vertical; }
+  ::placeholder { color: color-mix(in srgb, var(--color-vernis) 45%, transparent); }
+  .erreur { display: none; color: #9b2c45; font-size: .85rem; margin-top: .35rem; }
+  .champ.invalide .erreur { display: block; }
+  .champ.invalide input { border-bottom-color: #9b2c45; }
+
+  .envoi { display: grid; gap: 1rem; justify-items: start; }
+  .envoi .btn { background: var(--color-vernis); border-color: var(--color-vernis); color: var(--color-toile); }
+  .envoi .btn:hover { background: var(--color-dorure-texte); border-color: var(--color-dorure-texte); }
+  .note { font-size: .92rem; color: var(--color-sfumato-clair); max-width: 52ch; }
+  .note a { color: var(--color-vernis); text-decoration: underline; text-decoration-color: var(--color-dorure-texte); }
+  .ok { font-size: .95rem; color: var(--color-dorure-texte); }
+</style>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>("#date-form");
+  const dateIn = f?.querySelector<HTMLInputElement>('input[name="date"]');
+  if (dateIn) dateIn.min = new Date().toISOString().slice(0, 10);
+  f?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const d = new FormData(f);
+    let ok = true;
+    for (const name of ["date", "prenom"]) {
+      const v = String(d.get(name) ?? "").trim();
+      const champ = f.querySelector(`[name="${name}"]`)?.closest(".champ");
+      champ?.classList.toggle("invalide", !v);
+      if (!v) ok = false;
+    }
+    if (!ok) { (f.querySelector(".invalide input") as HTMLInputElement | null)?.focus(); return; }
+    const date = new Date(String(d.get("date")) + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    const lines = [
+      `Bonjour La Joconde, je suis ${String(d.get("prenom")).trim()}.`,
+      `La salle est-elle libre le ${date} pour un(e) ${String(d.get("occasion")).toLowerCase()} ?`,
+    ];
+    const inv = String(d.get("invites") ?? "").trim();
+    if (inv) lines.push(`Nous serions environ ${inv} invités.`);
+    const msg = String(d.get("message") ?? "").trim();
+    if (msg) lines.push(msg);
+    lines.push("Merci !");
+    const url = `${f.dataset.wa}?text=${encodeURIComponent(lines.join("\n"))}`;
+    f.querySelector(".ok")!.textContent = "Votre message est prêt dans WhatsApp : il ne reste qu'à l'envoyer.";
+    window.open(url, "_blank", "noopener");
+  });
+</script>

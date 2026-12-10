@@ -1,0 +1,358 @@
+---
+import { Picture } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import LightSelector from "../components/LightSelector.astro";
+import DateForm from "../components/DateForm.astro";
+import MapFacade from "../components/MapFacade.astro";
+import { site, intlPhone, displayPhone, waLink } from "../lib/site";
+import lustre from "../assets/photos/lustre-scene.jpg";
+import cerisiers from "../assets/photos/cerisiers.jpg";
+import canape from "../assets/photos/canape-rose.jpg";
+
+const tel = `tel:${intlPhone(site.phone!)}`;
+const wa = waLink(site.whatsapp!, "Bonjour La Joconde, je voudrais vérifier une date pour une soirée.");
+const { value, count, dist } = site.rating;
+const maxDist = Math.max(...dist);
+const avis = [
+  { stars: 4, when: "il y a 3 ans", text: "Grande salle, bien équipée, climatisée. Accès par un grand escalier assez raide." },
+  { stars: 5, when: "il y a 7 ans", text: "Salle de fête excellente, un bon plan pour les jeunes mariés, décoration luxe." },
+];
+const occasions = ["Mariages", "Fiançailles", "Outia", "Henna", "Fêtes de famille"];
+---
+
+<Base
+  title="La Joconde · Salle des fêtes à Kalaa Kebira, Sousse"
+  description="Salle des fêtes La Joconde à Kalaa Kebira, Sousse : lustre de cristal, scène d'honneur sous l'arche. Vérifiez une date pour votre mariage ou vos fiançailles."
+>
+  <header class="entete" data-entete>
+    <div class="wrap barre">
+      <a href="#haut" class="marque">
+        <span class="nom">La Joconde</span>
+        <span class="sous">Salle des fêtes · Sousse</span>
+      </a>
+      <nav aria-label="Sections" class="nav">
+        <a href="#la-salle">La salle</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#avis">Avis</a>
+        <a href="#acces">Accès</a>
+      </nav>
+      <a href="#date" class="btn btn-trait cta-entete">Vérifier une date</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="haut" aria-labelledby="titre">
+      <div class="wrap hero-grille">
+        <div class="hero-texte">
+          <p class="cartel lieu anim" style="--d:.1s">Kalaa Kebira · Sousse</p>
+          <h1 id="titre">
+            <span class="l anim" style="--d:.2s">Votre soirée,</span>
+            <span class="l anim" style="--d:.35s">sous <em>l'arche</em></span>
+            <span class="l anim" style="--d:.5s">et le lustre.</span>
+          </h1>
+          <p class="chapo anim" style="--d:.7s">
+            Une grande salle climatisée, un lustre de cristal, une scène d'honneur sous l'arche blanche.
+            Dites-nous la date : La Joconde vous répond.
+          </p>
+          <div class="actions anim" style="--d:.85s">
+            <a href="#date" class="btn btn-plein" data-qa-click="hero-date">Vérifier une date</a>
+            <a href={tel} class="lien-tel tabular" data-qa="tel">ou appeler le {displayPhone(site.phone!)}</a>
+          </div>
+          <a href={site.mapsUrl} target="_blank" rel="noopener" class="note-google anim" style="--d:1s">
+            <span class="etoiles" aria-hidden="true">★★★★<span class="quart">★</span></span>
+            <span><strong class="tabular">{value}</strong> sur 5 · {count} avis Google</span>
+          </a>
+        </div>
+
+        <figure class="hero-cadre">
+          <div class="arche hero-fenetre">
+            <Picture
+              src={lustre} alt="La salle La Joconde le soir : grand lustre de cristal, tables dressées, allée menant à la scène d'honneur éclairée en rose"
+              formats={["avif", "webp"]} widths={[640, 960, 1400, 2048]} sizes="(min-width: 60rem) 44vw, 92vw"
+              loading="eager" fetchpriority="high"
+            />
+          </div>
+          <figcaption class="cartel anim" style="--d:1.1s">
+            La grande salle, un soir de fête<br /><em>Photo publiée par La Joconde</em>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- BAND -->
+    <div class="bande" aria-hidden="true">
+      <div class="defile">
+        {[0, 1].map(() => (
+          <span>{occasions.map((o) => <>{o}<i>✦</i></>)}</span>
+        ))}
+      </div>
+    </div>
+    <p class="sr-only">Mariages, fiançailles, outia, henna et fêtes de famille.</p>
+
+    <LightSelector />
+
+    <!-- GALERIE -->
+    <section class="galerie" id="galerie" aria-labelledby="gal-titre">
+      <div class="wrap">
+        <div class="gal-tete reveal">
+          <h2 id="gal-titre">Des soirées <span>déjà accrochées</span> aux murs.</h2>
+          <p>Chaque fête laisse son décor : arbres en fleurs au-dessus de l'allée, canapé capitonné, lumière de scène.</p>
+        </div>
+        <div class="accrochage">
+          <figure class="oeuvre o1 reveal" style="--ry:60px">
+            <div class="arche"><Picture src={cerisiers} alt="Arbres aux fleurs roses et blanches au-dessus de l'allée, invités qui dansent devant la scène" formats={["avif","webp"]} widths={[480, 960]} sizes="(min-width: 60rem) 30vw, 90vw" /></div>
+            <figcaption class="cartel">Sous les arbres en fleurs<br /><em>Décor d'un soir de fête</em></figcaption>
+          </figure>
+          <figure class="oeuvre o2 reveal" style="--ry:110px; --rd:.1s">
+            <div class="arche"><Picture src={canape} alt="Canapé capitonné blanc et or devant des murs de fleurs et des rideaux lumineux" formats={["avif","webp"]} widths={[480, 637]} sizes="(min-width: 60rem) 24vw, 90vw" /></div>
+            <figcaption class="cartel">Le canapé des mariés<br /><em>Murs de fleurs, rideaux lumineux</em></figcaption>
+          </figure>
+          <figure class="oeuvre o3 reveal" style="--ry:80px; --rd:.2s">
+            <div class="arche"><Picture src={lustre} alt="Détail du lustre de cristal au plafond de la salle" formats={["avif","webp"]} widths={[1400, 2048]} sizes="(min-width: 60rem) 50vw, 200vw" class="lustre-detail" /></div>
+            <figcaption class="cartel">Le lustre<br /><em>Cristal, au centre du plafond</em></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVIS + DATE (gallery wall, light) -->
+    <div class="mur">
+      <section class="avis wrap" id="avis" aria-labelledby="avis-titre">
+        <div class="note-bloc reveal">
+          <p class="cartel or">Avis Google</p>
+          <h2 id="avis-titre"><span class="grand tabular">{value}</span><span class="sur5">/ 5</span></h2>
+          <p class="nb">{count} avis publiés sur Google Maps</p>
+          <ol class="repartition" aria-label="Répartition des notes">
+            {dist.map((n, i) => (
+              <li>
+                <span class="tabular">{5 - i} ★</span>
+                <span class="jauge"><span style={`--w:${(n / maxDist) * 100}%`}></span></span>
+                <span class="tabular n">{n}</span>
+              </li>
+            ))}
+          </ol>
+          <a class="tous" href={site.mapsUrl} target="_blank" rel="noopener">Lire tous les avis sur Google</a>
+        </div>
+        <div class="citations">
+          {avis.map((a, i) => (
+            <figure class="reveal" style={`--rd:${0.1 + i * 0.15}s`}>
+              <blockquote>« {a.text} »</blockquote>
+              <figcaption class="cartel"><span aria-label={`${a.stars} étoiles sur 5`}>{"★".repeat(a.stars)}<span class="vide">{"★".repeat(5 - a.stars)}</span></span> · Avis Google, {a.when}</figcaption>
+            </figure>
+          ))}
+          <p class="reponse reveal" style="--rd:.4s">La Joconde répond aux avis de ses clients, les bons comme les moins bons.</p>
+        </div>
+      </section>
+
+      <section class="date wrap" id="date" aria-labelledby="date-titre">
+        <div class="date-tete reveal">
+          <h2 id="date-titre">Votre date est-elle <span>libre&nbsp;?</span></h2>
+          <p>Quatre réponses, et votre demande part sur WhatsApp. La salle vous confirme la disponibilité.</p>
+        </div>
+        <div class="reveal" style="--rd:.1s"><DateForm /></div>
+      </section>
+    </div>
+
+    <!-- ACCES -->
+    <section class="acces" id="acces" aria-labelledby="acces-titre">
+      <div class="wrap acces-grille">
+        <div class="reveal">
+          <h2 id="acces-titre">Venir à La Joconde</h2>
+          <address>
+            {site.address}<br />
+            <span class="cartel code">Plus code {site.plusCode}</span>
+          </address>
+          <ul class="canaux">
+            <li><a href={site.mapsUrl} target="_blank" rel="noopener" data-qa="maps">Itinéraire Google Maps</a></li>
+            <li><a href={tel} class="tabular">{displayPhone(site.phone!)}</a></li>
+            <li><a href={wa} target="_blank" rel="noopener" data-qa="whatsapp">WhatsApp</a></li>
+            <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+            <li><a href={site.social.facebook} target="_blank" rel="noopener">Facebook · plus de 100 000 abonnés</a></li>
+          </ul>
+        </div>
+        <div class="carte arche reveal" style="--rd:.15s">
+          <MapFacade locale="fr" class="map" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <div class="wrap pied-barre">
+      <span class="nom">La Joconde</span>
+      <span>Salle des fêtes · Kalaa Kebira, Sousse</span>
+    </div>
+  </footer>
+
+  <nav class="barre-mobile" aria-label="Contact rapide">
+    <a href={tel}>Appeler</a>
+    <a href={wa} target="_blank" rel="noopener">WhatsApp</a>
+    <a href="#date" class="principal">Vérifier une date</a>
+  </nav>
+</Base>
+
+<style>
+  /* Header */
+  .entete { position: sticky; top: 0; z-index: 40; transition: background-color .4s, border-color .4s; border-bottom: 1px solid transparent; }
+  .entete.condense { background: color-mix(in srgb, var(--color-vernis) 92%, transparent); backdrop-filter: blur(10px); border-bottom-color: color-mix(in srgb, var(--color-dorure) 30%, transparent); }
+  .barre { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; transition: min-height .4s var(--ease-out-expo); }
+  .condense .barre { min-height: 3.75rem; }
+  .marque { display: flex; flex-direction: column; text-decoration: none; color: var(--color-toile); line-height: 1; }
+  .nom { font-family: var(--font-cartel); font-size: 1.7rem; letter-spacing: .08em; }
+  .sous { font-size: .75rem; letter-spacing: .2em; text-transform: uppercase; color: var(--color-dorure); margin-top: .35rem; }
+  .nav { display: none; gap: 2rem; }
+  .nav a { color: var(--color-toile); text-decoration: none; font-size: .92rem; position: relative; }
+  .nav a::after { content: ""; position: absolute; inset-inline: 0; bottom: -.3rem; height: 1px; background: var(--color-rose); transform: scaleX(0); transform-origin: left; transition: transform .4s var(--ease-out-expo); }
+  .nav a:hover::after { transform: scaleX(1); }
+  .cta-entete { display: none; min-height: 2.6rem; padding: 0 1.1rem; font-size: .88rem; }
+  @media (min-width: 56rem) { .nav { display: flex; } .cta-entete { display: inline-flex; } }
+
+  /* Hero */
+  .hero { padding-block: clamp(1.5rem, 4vw, 3.5rem) clamp(4rem, 8vw, 6rem); overflow: hidden; }
+  .hero-grille { display: grid; gap: 2.5rem; align-items: center; }
+  @media (min-width: 60rem) { .hero-grille { grid-template-columns: 1.1fr .9fr; gap: 0; } .hero-texte { position: relative; z-index: 2; margin-inline-end: -6rem; } }
+  .lieu { color: var(--color-dorure); }
+  h1 { font-family: var(--font-display); font-size: clamp(2.8rem, 8.6vw, 6.6rem); line-height: .98; letter-spacing: -.015em; margin-top: 1rem; }
+  h1 .l { display: block; }
+  h1 em { font-style: normal; color: var(--color-rose); }
+  .chapo { max-width: 40ch; margin-top: 1.6rem; color: color-mix(in srgb, var(--color-toile) 82%, transparent); font-size: 1.1rem; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 1.5rem; margin-top: 2rem; }
+  .lien-tel { color: var(--color-toile); font-size: .95rem; display: inline-flex; align-items: center; min-height: 44px; }
+  .lien-tel:hover { color: var(--color-rose); }
+  .note-google { min-height: 44px; display: inline-flex; align-items: center; gap: .75rem; margin-top: 2.2rem; color: var(--color-sfumato); text-decoration: none; font-size: .9rem; }
+  .note-google:hover { color: var(--color-toile); }
+  .note-google strong { color: var(--color-toile); font-weight: 600; }
+  .etoiles { color: var(--color-dorure); letter-spacing: .1em; }
+  .quart { background: linear-gradient(90deg, var(--color-dorure) 10%, color-mix(in srgb, var(--color-dorure) 30%, transparent) 10%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  .hero-cadre { position: relative; padding: 1rem; margin: 0; justify-self: center; width: min(100%, 36rem); }
+  .hero-fenetre { aspect-ratio: 100 / 130; position: relative; background: #000; }
+  @media (max-width: 59.99rem) {
+    .hero-cadre { order: -1; width: min(82%, 26rem); padding: .7rem; --cap: 0rem; }
+    .hero-cadre figcaption { display: none; }
+    .hero-fenetre { aspect-ratio: 1 / 1.02; }
+    .hero-grille { gap: 1.5rem; }
+  }
+  .hero-fenetre :global(picture), .hero-fenetre :global(img) { display: block; width: 100%; height: 100%; }
+  .hero-fenetre :global(img) { object-fit: cover; object-position: 48% 40%; }
+  .hero-cadre::before, .hero-cadre::after { content: ""; position: absolute; pointer-events: none; border: 1px solid var(--color-dorure); border-radius: 50% 50% 0 0 / 34% 34% 0 0; clip-path: inset(100% 0 0 0); animation: leve 2s .5s var(--ease-theatre) forwards; }
+  .hero-cadre::before { inset: 0 0 var(--cap, 4.2rem) 0; }
+  .hero-cadre::after { inset: .45rem .45rem calc(var(--cap, 4.2rem) + .45rem) .45rem; opacity: .4; animation-delay: .75s; }
+  .hero-cadre figcaption { margin-top: 1.1rem; color: var(--color-toile); }
+  .hero-cadre figcaption em { display: block; color: var(--color-sfumato); margin-top: .25rem; }
+
+  .anim { opacity: 0; transform: translateY(22px); animation: monte 1.1s var(--d, 0s) var(--ease-out-expo) forwards; }
+  .hero-fenetre { clip-path: inset(100% 0 0 0); animation: leve 1.6s .15s var(--ease-theatre) forwards; }
+  .hero-fenetre :global(img) { transform: scale(1.12); animation: zoom 2.6s .15s var(--ease-out-expo) forwards; }
+  @keyframes monte { to { opacity: 1; transform: none; } }
+  @keyframes leve { to { clip-path: inset(0 0 0 0); } }
+  @keyframes zoom { to { transform: scale(1); } }
+  @keyframes trace { to { stroke-dashoffset: 0; } }
+
+  /* Band */
+  .bande { scrollbar-width: none; overflow-x: auto; overflow-y: hidden; border-block: 1px solid color-mix(in srgb, var(--color-dorure) 35%, transparent); padding-block: clamp(.8rem, 2vw, 1.4rem); }
+  .defile { display: flex; width: max-content; animation: defile 38s linear infinite; }
+  .defile span { font-family: var(--font-display); font-size: clamp(2.6rem, 8vw, 6.5rem); line-height: 1.1; white-space: nowrap; color: var(--color-toile); }
+  .defile i { font-style: normal; color: var(--color-rose); font-size: .4em; vertical-align: middle; margin-inline: .7em; }
+  @keyframes defile { to { transform: translateX(-50%); } }
+
+  /* Galerie */
+  .galerie { padding-block: clamp(5rem, 11vw, 9rem); }
+  .gal-tete { display: grid; gap: 1.2rem; max-width: 60rem; }
+  @media (min-width: 60rem) { .gal-tete { grid-template-columns: 1.3fr 1fr; align-items: end; gap: 4rem; max-width: none; } }
+  .gal-tete h2, .date-tete h2, .acces h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.02; }
+  .gal-tete h2 span { color: var(--color-rose); }
+  .gal-tete p { color: var(--color-sfumato); max-width: 40ch; }
+  .accrochage { display: grid; gap: 3rem; margin-top: 4rem; }
+  @media (min-width: 48rem) {
+    .accrochage { grid-template-columns: repeat(12, 1fr); align-items: start; gap: 2rem; }
+    .o1 { grid-column: 1 / span 5; }
+    .o2 { grid-column: 6 / span 4; margin-top: 7rem; }
+    .o3 { grid-column: 10 / span 3; margin-top: 2rem; }
+  }
+  .oeuvre { margin: 0; }
+  .oeuvre .arche { position: relative; aspect-ratio: 4 / 5; outline: 1px solid color-mix(in srgb, var(--color-dorure) 60%, transparent); outline-offset: .6rem; border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+  .oeuvre :global(picture), .oeuvre :global(img) { display: block; width: 100%; height: 100%; }
+  .oeuvre :global(img) { object-fit: cover; transition: transform 1.4s var(--ease-out-expo); }
+  .oeuvre:hover :global(img) { transform: scale(1.05); }
+  .o1 :global(img) { object-position: 50% 15%; }
+  .o3 .arche { aspect-ratio: 3 / 4.4; }
+  .o3 :global(img) { object-position: 45% 0%; transform-origin: 45% 0; scale: 2.4; }
+  .o3:hover :global(img) { transform: scale(1.03); }
+  .oeuvre figcaption { margin-top: 1.6rem; color: var(--color-toile); }
+  .oeuvre figcaption em { display: block; color: var(--color-sfumato); margin-top: .25rem; }
+
+  /* Light wall: avis + date */
+  .mur { background: var(--color-toile); color: var(--color-vernis); padding-block: clamp(5rem, 11vw, 8rem); }
+  .avis { display: grid; gap: 3.5rem; }
+  @media (min-width: 60rem) { .avis { grid-template-columns: .9fr 1.1fr; gap: 6rem; } }
+  .or { color: var(--color-dorure-texte); }
+  .avis h2 { font-family: var(--font-display); line-height: .9; margin-top: .6rem; display: flex; align-items: baseline; gap: .6rem; }
+  .grand { font-size: clamp(5rem, 14vw, 9rem); }
+  .sur5 { font-size: 1.6rem; color: var(--color-sfumato-clair); }
+  .nb { color: var(--color-sfumato-clair); margin-top: .4rem; }
+  .repartition { list-style: none; padding: 0; margin: 1.8rem 0 0; display: grid; gap: .55rem; max-width: 24rem; }
+  .repartition li { display: grid; grid-template-columns: 2.6rem 1fr 1.6rem; align-items: center; gap: .8rem; font-size: .9rem; }
+  .jauge { height: 4px; background: color-mix(in srgb, var(--color-vernis) 10%, transparent); }
+  .jauge span { display: block; height: 100%; width: var(--w); background: var(--color-dorure-texte); transform-origin: left; transform: scaleX(0); transition: transform 1.4s .3s var(--ease-out-expo); }
+  .is-in .jauge span { transform: scaleX(1); }
+  .n { text-align: end; color: var(--color-sfumato-clair); }
+  .tous { display: inline-flex; align-items: center; min-height: 44px; margin-top: 1.8rem; color: var(--color-vernis); font-weight: 600; }
+  .citations { display: grid; gap: 2.5rem; align-content: center; }
+  .citations figure { margin: 0; padding-inline-start: 1.5rem; border-inline-start: 1px solid var(--color-dorure-texte); }
+  blockquote { font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.2; margin: 0; }
+  .citations figcaption { margin-top: 1rem; color: var(--color-dorure-texte); font-family: var(--font-body); text-transform: none; letter-spacing: .02em; font-size: .9rem; }
+  .vide { opacity: .3; }
+  .reponse { color: var(--color-sfumato-clair); font-size: .95rem; }
+
+  .date { margin-top: clamp(5rem, 10vw, 8rem); padding-top: clamp(4rem, 8vw, 6rem); border-top: 1px solid color-mix(in srgb, var(--color-vernis) 15%, transparent); display: grid; gap: 3rem; }
+  @media (min-width: 60rem) { .date { grid-template-columns: .8fr 1.2fr; gap: 6rem; } }
+  .date-tete h2 span { color: var(--color-dorure-texte); }
+  .date-tete p { margin-top: 1.2rem; color: var(--color-sfumato-clair); max-width: 36ch; }
+
+  /* Accès */
+  .acces { padding-block: clamp(5rem, 10vw, 8rem); }
+  .acces-grille { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 60rem) { .acces-grille { grid-template-columns: 1fr 1fr; gap: 5rem; } }
+  address { font-style: normal; margin-top: 1.4rem; font-size: 1.15rem; }
+  .code { display: inline-block; margin-top: .6rem; color: var(--color-dorure); }
+  .canaux { list-style: none; padding: 0; margin: 2rem 0 0; border-top: 1px solid color-mix(in srgb, var(--color-dorure) 30%, transparent); }
+  .canaux li { border-bottom: 1px solid color-mix(in srgb, var(--color-dorure) 30%, transparent); }
+  .canaux a { display: flex; justify-content: space-between; align-items: center; min-height: 3.4rem; color: var(--color-toile); text-decoration: none; transition: color .3s, padding .4s var(--ease-out-expo); }
+  .canaux a::after { content: "→"; color: var(--color-dorure); }
+  .canaux a:hover { color: var(--color-rose); padding-inline-start: .5rem; }
+  .carte { aspect-ratio: 1 / 1.1; background: var(--color-vernis-2); outline: 1px solid color-mix(in srgb, var(--color-dorure) 60%, transparent); outline-offset: .6rem; margin: .6rem; }
+  .carte :global(.map) { width: 100%; height: 100%; display: grid; place-items: center; }
+  .carte :global(.map button) { font: inherit; color: var(--color-vernis); background: var(--color-rose); border: 0; min-height: 3rem; padding: 0 1.4rem; cursor: pointer; }
+
+  .pied { border-top: 1px solid color-mix(in srgb, var(--color-dorure) 30%, transparent); padding-block: 2rem 6rem; color: var(--color-sfumato); font-size: .9rem; }
+  @media (min-width: 56rem) { .pied { padding-bottom: 2rem; } }
+  .pied-barre { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: baseline; }
+  .pied .nom { color: var(--color-toile); font-size: 1.4rem; }
+
+  /* Sticky mobile bar */
+  .barre-mobile { position: fixed; inset-inline: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1fr 1.6fr; background: var(--color-vernis); border-top: 1px solid color-mix(in srgb, var(--color-dorure) 40%, transparent); padding-bottom: env(safe-area-inset-bottom); }
+  .barre-mobile a { display: grid; place-items: center; min-height: 3.4rem; color: var(--color-toile); text-decoration: none; font-size: .92rem; font-weight: 600; }
+  .barre-mobile a + a { border-inline-start: 1px solid color-mix(in srgb, var(--color-dorure) 25%, transparent); }
+  .barre-mobile .principal { background: var(--color-rose); color: var(--color-vernis); }
+  @media (min-width: 56rem) { .barre-mobile { display: none; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anim, .hero-fenetre, .hero-fenetre :global(img) { animation: none; opacity: 1; transform: none; clip-path: none; }
+      .defile { animation: none; }
+    .jauge span { transform: none; }
+  }
+</style>
+
+<script>
+  const h = document.querySelector("[data-entete]");
+  const onScroll = () => h?.classList.toggle("condense", scrollY > 30);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } });
+  }, { rootMargin: "0px 0px -10% 0px" });
+  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+</script>

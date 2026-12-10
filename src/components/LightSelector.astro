@@ -1,0 +1,123 @@
+---
+// Signature interaction: the same stage arch under the lights seen in their own photos.
+import { Picture } from "astro:assets";
+import rose from "../assets/photos/arche-rose.jpg";
+import or from "../assets/photos/arche-or.jpg";
+import allee from "../assets/photos/allee-scene.jpg";
+
+const lights = [
+  { id: "rose", label: "Rose poudré", img: rose, pos: "50% 55%", alt: "La scène d'honneur sous l'arche, éclairée en rose, canapé capitonné et murs de fleurs", title: "La scène d'honneur", note: "Lumière rose poudré, rideaux scintillants, murs de fleurs de part et d'autre du canapé." },
+  { id: "or", label: "Or et lavande", img: or, pos: "50% 60%", alt: "L'arche et ses rideaux de guirlandes lumineuses dorées, canapé doré, sol qui reflète la lumière", title: "L'arche en veilleuse", note: "Rideaux de guirlandes dorées, canapé aux bois sculptés, le sol renvoie chaque point de lumière." },
+  { id: "salle", label: "Vue d'ensemble", img: allee, pos: "50% 50%", alt: "L'allée carrelée qui mène à la scène, colonnes blanches ciselées et cordons dorés", title: "L'allée d'honneur", note: "Colonnes blanches ciselées, cordons dorés, l'allée mène les mariés jusqu'à la scène." },
+];
+---
+
+<section class="lumieres" id="la-salle" aria-labelledby="lum-titre">
+  <div class="wrap grille">
+    <div class="texte reveal">
+      <p class="cartel sur">La salle</p>
+      <h2 id="lum-titre">La même scène, <span>trois lumières.</span></h2>
+      <p class="intro">
+        Sous l'arche blanche, le décor change d'un soir à l'autre. Choisissez une ambiance : ce sont des photos
+        de la salle, publiées par La Joconde.
+      </p>
+
+      <div class="choix" role="tablist" aria-label="Ambiance lumineuse">
+        {lights.map((l, i) => (
+          <button
+            type="button" role="tab" id={`tab-${l.id}`} aria-controls={`pan-${l.id}`}
+            aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}
+            data-light={l.id} data-qa-click={`light-${l.id}`}
+          >
+            <span class="pastille" data-c={l.id} aria-hidden="true"></span>{l.label}
+          </button>
+        ))}
+      </div>
+    </div>
+
+    <div class="cadre reveal" style="--rd:.15s">
+      <div class="arche fenetre">
+        {lights.map((l, i) => (
+          <div class:list={["pan", { actif: i === 0 }]} role="tabpanel" id={`pan-${l.id}`} aria-labelledby={`tab-${l.id}`} hidden={i !== 0}>
+            <Picture src={l.img} alt={l.alt} formats={["avif", "webp"]} widths={[480, 800, 960]} sizes="(min-width: 64rem) 34rem, 90vw" style={`object-position:${l.pos}`} />
+          </div>
+        ))}
+      </div>
+      {lights.map((l, i) => (
+        <p class="cartel legende" data-for={l.id} hidden={i !== 0}>
+          {l.title}<br /><em>{l.note}</em>
+        </p>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .lumieres { padding-block: clamp(5rem, 12vw, 9rem); background: var(--color-vernis-2); }
+  .grille { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 60rem) { .grille { grid-template-columns: 1fr 1.05fr; gap: 5rem; } }
+  .sur { color: var(--color-dorure); }
+  h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 5vw, 3.8rem); line-height: 1.02; margin-top: .8rem; }
+  h2 span { color: var(--color-rose); }
+  .intro { color: var(--color-sfumato); max-width: 42ch; margin-top: 1.25rem; }
+
+  .choix { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 2.2rem; }
+  .choix button {
+    display: inline-flex; align-items: center; gap: .6rem; min-height: 2.9rem; padding: 0 1.1rem;
+    border: 1px solid color-mix(in srgb, var(--color-dorure) 45%, transparent); color: var(--color-toile);
+    background: transparent; font: inherit; font-size: .95rem; cursor: pointer;
+    transition: border-color .3s, background-color .3s, color .3s;
+  }
+  .choix button:hover { border-color: var(--color-dorure); }
+  .choix button[aria-selected="true"] { background: var(--color-toile); color: var(--color-vernis); border-color: var(--color-toile); }
+  .pastille { width: .8rem; height: .8rem; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / .15) inset; }
+  .pastille[data-c="rose"] { background: radial-gradient(circle at 35% 35%, #ffe3f0, #d77fae); }
+  .pastille[data-c="or"] { background: radial-gradient(circle at 35% 35%, #fff2c7, #a98bd0); }
+  .pastille[data-c="salle"] { background: radial-gradient(circle at 35% 35%, #fff, #c9b79a); }
+
+  .cadre { position: relative; max-width: 34rem; width: 100%; justify-self: center; padding: .9rem; }
+  .fenetre { position: relative; aspect-ratio: 100 / 130; background: #000; }
+  .pan { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease-theatre), transform 1.4s var(--ease-out-expo); transform: scale(1.04); }
+  .pan.actif { opacity: 1; transform: none; }
+  .pan[hidden] { display: block; visibility: hidden; }
+  .pan.actif[hidden] { visibility: visible; }
+  .pan :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .cadre::before { content: ""; position: absolute; inset: 0 0 auto 0; aspect-ratio: 100 / 130; width: 100%; height: auto; pointer-events: none; border: 1px solid var(--color-dorure); border-radius: 50% 50% 0 0 / 34% 34% 0 0; }
+  .legende { margin-top: 1.4rem; color: var(--color-toile); max-width: 30rem; }
+  .legende em { display: block; margin-top: .35rem; color: var(--color-sfumato); }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".lumieres");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const select = (btn: HTMLButtonElement, focus = false) => {
+      const id = btn.dataset.light!;
+      tabs.forEach((t) => {
+        const on = t === btn;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+      });
+      root.querySelectorAll<HTMLElement>(".pan").forEach((p) => {
+        const on = p.id === `pan-${id}`;
+        if (on) p.hidden = false;
+        p.classList.toggle("actif", on);
+        if (!on) setTimeout(() => { if (!p.classList.contains("actif")) p.hidden = true; }, 700);
+      });
+      root.querySelectorAll<HTMLElement>(".legende").forEach((l) => (l.hidden = l.dataset.for !== id));
+      if (focus) btn.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(t));
+      t.addEventListener("keydown", (e) => {
+        const k = e.key;
+        let n = -1;
+        if (k === "ArrowRight" || k === "ArrowDown") n = (i + 1) % tabs.length;
+        if (k === "ArrowLeft" || k === "ArrowUp") n = (i - 1 + tabs.length) % tabs.length;
+        if (k === "Home") n = 0;
+        if (k === "End") n = tabs.length - 1;
+        if (n >= 0) { e.preventDefault(); select(tabs[n], true); }
+      });
+    });
+  }
+</script>

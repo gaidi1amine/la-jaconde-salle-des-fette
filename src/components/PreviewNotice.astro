@@ -1,0 +1,21 @@
+---
+// Honest, discreet label: this is a proposal preview, not the business's live site.
+// Style it per site (it must stay legible and must not block content).
+import { t } from "../lib/i18n";
+import type { Locale } from "../lib/site";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+
+<div class="preview-notice" role="note">{t(locale).previewNotice}</div>
+
+<style>
+  .preview-notice {
+    font-size: 0.75rem;
+    text-align: center;
+    padding: 0.35rem 1rem;
+    background: #15130f;
+    color: var(--color-sfumato);
+    letter-spacing: .04em;
+  }
+</style>

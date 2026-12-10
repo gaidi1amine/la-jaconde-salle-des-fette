@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Tokens from DESIGN.md §4 (La Joconde: night gallery, arch frames). */
+@theme static {
+  --color-ink: #1F1D17;        /* vernis */
+  --color-paper: #F1E9DA;      /* toile */
+  --color-accent: #E9AFC8;     /* rose: stage light */
+  --color-muted: #A49C86;      /* sfumato on dark */
+  --color-line: #C8A35A;       /* dorure */
+
+  --color-vernis: #1F1D17;
+  --color-vernis-2: #2A2720;
+  --color-toile: #F1E9DA;
+  --color-dorure: #C8A35A;
+  --color-dorure-texte: #7C5F25;
+  --color-rose: #E9AFC8;
+  --color-sfumato: #A49C86;
+  --color-sfumato-clair: #5F5848;
+
+  --font-display: "Gloock", "Times New Roman", serif;
+  --font-cartel: "Italiana", "Times New Roman", serif;
+  --font-body: "Albert Sans Variable", system-ui, sans-serif;
+  --font-arabic: system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-theatre: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    background: var(--color-vernis);
+    color: var(--color-toile);
+    font-family: var(--font-body);
+    font-size: 1.05rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3 { text-wrap: balance; font-weight: 400; }
+  p { text-wrap: pretty; }
+
+  ::selection { background: var(--color-rose); color: var(--color-vernis); }
+  :focus-visible { outline: 2px solid var(--color-rose); outline-offset: 3px; }
+  a { text-underline-offset: 0.22em; }
+  img, video { max-width: 100%; height: auto; }
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .wrap { width: min(80rem, 100% - 2.5rem); margin-inline: auto; }
+  @media (min-width: 64rem) { .wrap { width: min(80rem, 100% - 6rem); } }
+
+  /* Museum label */
+  .cartel { font-family: var(--font-cartel); letter-spacing: 0.14em; text-transform: uppercase; font-size: 0.8rem; line-height: 1.5; }
+  .cartel em { font-family: var(--font-body); font-style: normal; text-transform: none; letter-spacing: 0; font-size: .82rem; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+    min-height: 3.1rem; padding: 0 1.5rem;
+    font-weight: 600; font-size: .95rem; letter-spacing: .02em; text-decoration: none;
+    border: 1px solid var(--color-dorure);
+    transition: background-color .35s var(--ease-out-expo), color .35s var(--ease-out-expo), transform .2s;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-plein { background: var(--color-rose); border-color: var(--color-rose); color: var(--color-vernis); }
+  .btn-plein:hover { background: var(--color-toile); border-color: var(--color-toile); }
+  .btn-trait { color: inherit; }
+  .btn-trait:hover { background: var(--color-dorure); color: var(--color-vernis); }
+
+  /* Arch-topped frame: the hall's stage arch. */
+  .arche { border-radius: 50% 50% 0 0 / 34% 34% 0 0; overflow: hidden; }
+
+  .reveal { opacity: 0; transform: translateY(var(--ry, 28px)); transition: opacity 1s var(--ease-out-expo), transform 1.2s var(--ease-out-expo); transition-delay: var(--rd, 0s); }
+  .reveal.is-in { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
